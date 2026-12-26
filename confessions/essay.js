@@ -1,7 +1,5 @@
 (function () {
   var bar = document.querySelector(".progress");
-  var rail = document.querySelector(".chapter-rail");
-  var chapters = Array.prototype.slice.call(document.querySelectorAll("[data-chapter]"));
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var interludes = document.querySelectorAll(".interlude");
   var liftFrame = 0;
@@ -27,14 +25,6 @@
     var span = doc.scrollHeight - window.innerHeight;
     var progress = span > 0 ? window.scrollY / span : 0;
     if (bar) bar.style.transform = "scaleX(" + progress + ")";
-
-    var current = chapters[0];
-    for (var i = 0; i < chapters.length; i++) {
-      if (chapters[i].getBoundingClientRect().top < window.innerHeight * 0.45) {
-        current = chapters[i];
-      }
-    }
-    if (rail && current) rail.textContent = current.getAttribute("data-chapter");
 
     if (!liftFrame) liftFrame = window.requestAnimationFrame(updateLift);
   }
