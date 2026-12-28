@@ -32,19 +32,20 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  var clip = document.querySelector(".interlude-video");
+  var clips = document.querySelectorAll(".interlude-video");
   var phone = window.matchMedia("(max-width: 800px)");
   function setClip() {
-    if (!clip) return;
-    var next = phone.matches ? clip.getAttribute("data-mobile") : clip.getAttribute("data-desktop");
-    if (clip.getAttribute("src") === next) return;
-    var resume = !clip.paused;
-    clip.setAttribute("src", next);
-    clip.load();
-    if (resume && !reduce) {
-      var play = clip.play();
-      if (play && play.catch) play.catch(function () {});
-    }
+    clips.forEach(function (clip) {
+      var next = phone.matches ? clip.getAttribute("data-mobile") : clip.getAttribute("data-desktop");
+      if (clip.getAttribute("src") === next) return;
+      var resume = !clip.paused;
+      clip.setAttribute("src", next);
+      clip.load();
+      if (resume && !reduce) {
+        var play = clip.play();
+        if (play && play.catch) play.catch(function () {});
+      }
+    });
   }
   setClip();
   if (phone.addEventListener) phone.addEventListener("change", setClip);

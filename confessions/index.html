@@ -18,7 +18,7 @@
       }
     </style>
     <link rel="icon" href="/images/Kasparov.jpeg" type="image/jpeg" />
-    <title>Confessions of a Wannabe Industrialist — Jonathan Feasby</title>
+    <title>There has to be a Harder Way — Jonathan Feasby</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Italianno&amp;display=swap" rel="stylesheet" />
@@ -35,7 +35,7 @@
       <p class="hero-part">PT—00<span>/05</span></p>
       <div class="hero-main">
         <p class="hero-date">12th, Thursday</p>
-        <h1>Confessions of a Wannabe Industrialist</h1>
+        <h1>There has to be a Harder Way</h1>
       </div>
       <a class="scroll-cue" href="#opening" aria-label="Scroll down"></a>
     </section>
@@ -113,8 +113,9 @@
     <section class="interlude black" aria-label="Interlude">
       <div class="interlude-stage">
         <p class="interlude-mark">Interlude</p>
-        <div class="interlude-plate" data-slot="image"></div>
-        <blockquote class="interlude-quote" data-slot="quote"></blockquote>
+        <div class="interlude-plate" data-slot="image">
+          <video class="interlude-video" data-desktop="/confessions/working-edit-v1.mp4?v=1" data-mobile="/confessions/working-mobile.mp4?v=1" muted playsinline loop preload="metadata" aria-label="Working Edit"></video>
+        </div>
         <div class="interlude-veil" aria-hidden="true"></div>
       </div>
     </section>
@@ -153,11 +154,19 @@
         <p>In hindsight, this was a tad naive. Not only because learning quantum demanded more time than I had spare what with having a full time job, learning to code, and nursing a healthy addiction to chess to boot; but also because the technology wasn’t ready. Not even close, in fact.</p>
         <p>So I left my copy of <em>Quantum Computing for Everyone</em> to the side, and forgot about it. None of the research institutions had replied to my emails anyway, even though I had made it quite clear this could be worth billions of dollars. Maybe something about a random 21 year old promising billions of dollars set off alarm bells... nah, couldn’t be that.</p>
         <p>So I forgot about it… at least for a while. I had other problems.</p>
+        <figure class="shot">
+          <div class="shot-plate" role="img" aria-label="Photo from this time"></div>
+          <figcaption>Photo from this time</figcaption>
+        </figure>
         <p>We were getting acquired, I knew that much. By a big company as well, men in suits and women in HR. Word on the street was that it was only the engineers who were getting kept on; that doesn’t sound good for me. Maybe I can switch roles? Become an engineer instead? I’m pleading with the tech lead but he’s saying I’ve not got enough experience, and there’s not enough time to teach me.</p>
         <p>Fuck.</p>
         <p>This has happened before, if you had learned to code by now you wouldn’t be in this embarassing situation. Have you been paying attention? Just sit at the damn desk and code! Look, maybe you can use ChatGPT, see if that speeds it up a bit.</p>
         <p>Speed it up a bit it did. Suddenly all the nitpicky parts of software engineering that had bored me to tears were gone; it all just clicked. Even a messy, broken version of my idea the LLM could translate into clean, organised, <em>functioning</em> sections of code. I spent the next six weeks sat glued to my computer screen; I was living in Colombia at the time, although I might as well not have been given how infrequently I left the apartment. I loved the challenge and intellectual validation I got from programming. Andrej Karpathy wouldn’t coin the term for another two years, but I was essentially doing a very early form of vibecoding.</p>
-        <p>After being hired, flown out to the US, and promptly fired from my first real software engineering job after they realised that I had essentially zero professional programming experience, I decided that freelance was a more promising option for someone in this early stage of their career. The timing was fantastic; many crypto companies were clamouring for programmers because there were still so few who knew the ins and outs of the codebases. I found work easily and spent the next year happily jumping around job to job, country to country.</p>
+        <p>After being hired, flown out to the US, and promptly fired from my first real software engineering job after they realised that I had essentially zero professional programming experience, I decided that freelance was a more promising option for someone in this early stage of their career. The timing was fantastic; many crypto companies were clamouring for programmers because there were still so few who knew the ins and outs of the codebases. I found work easily and spent the next year happily jumping around job to job, country to country. I met a girl and we started travelling together.</p>
+        <figure class="shot">
+          <div class="shot-plate" role="img" aria-label="Photo from this time"></div>
+          <figcaption>Photo from this time</figcaption>
+        </figure>
         <p>Another year had gone by. Alex and I had rented an AirBnB in Medellin; we were both in our separate rooms as a storm was passing over, the kind which seems unable to decide whether it wants to knock out the internet, the windows, or both. I’d been staring at my terminal for the better part of an afternoon when two little lines of white text appeared on the screen.</p>
         <p>TransactionExecution1: Position opened successfully.</p>
         <p>TransactionExecution2: Position opened successfully.</p>
@@ -165,22 +174,42 @@
         <p>I opened the first exchange and, sure enough, there was a position sat there open. Same on the second exchange. I closed them, ran the program again, and watched them open in again at the new price. I let out an audible giggle.</p>
         <p><em>Alex! Get in here!</em></p>
         <p>I’d been working on this thing for about two months now, tinkering away. It was a new trading program: go long on one exchange, go short on another, and pocket the difference in price. The risk was quite low, so long as it worked, which it now seemed to.</p>
-        <p>Holy shit, it worked.</p>
+        <p>Holy shit, it <em>worked!</em></p>
         <p><em>ALEX!</em></p>
         <p>I’d never intended to get back into trading bots, really. I’d kind of lost interest when I approached a trading venue about redoing their API and they’d offered me £10k to write a basic trading bot instead.</p>
         <p>One day I got a message from a rather peculiar acquaintance of mine who worked as a recruiter. Apparently he knew a guy in America who was looking for somebody running exactly the kind of trading strategy I’d spent the last year building. He offered to introduce us, though naturally he wanted an absurd percentage of something or other for his troubles.</p>
         <p>I gave him a suitably ambiguous answer and took the call.</p>
-        <p>In spring of 2025 I had arrived back in England after a crash in the market and a series of cofounder miscommunications and naive business mistakes had wiped out the trading enterprise that had been my dream since being locked down in a damp university room five years earlier. Worse still was the split with my then-girlfriend; she had long since grown sick of my routine of waking up at noon, programming until 10pm and then playing chess until the sun came up in the morning. The breakup triggered all kinds of feelings of self doubt that had been buried below the surface since childhood; I had completely ignored her repeated requests to go on dates and make friends, and by the end she had grown to hate me. I had <em>again</em> stood idly by as a situation I had complete control over deteriorated until it was broken beyond repair. Just like had happened after dropping out of university four years earlier, I once again returned alone to my parent’s house with neither money nor any definite plans for the future.</p>
-        <p>It took me an embarrassingly long time to figure out what to do next. I started reading again. I picked up a well-paid job at a New York based startup. My chess.com ELO reached 2100, and I passed my first Russian language exam. I lost 20kg, and went skydiving. I won some local poker tournaments and used the profits to buy a car, which was promptly impounded by the Manchester police force.</p>
-        <p>And yet, it all felt empty. All this screwing around that had been so exciting as a teenager now just felt hollow. I knew that if I kept my head down at this job that I could live comfortably off of the salary I was making but goddamnit I couldn’t face it, I was straight back at school with my teachers telling me how ‘I had so much potential if I would just apply myself’, but I was about to turn 24. I just couldn’t hide, I just couldn’t run away, I had to face it: I wasn’t a <em>kid</em> anymore.</p>
+        <p>“Hey, 50!”</p>
+        <p>I realised I hadn’t told him my real name, shit.</p>
+        <p>“My name’s Phil, I’m from DigOpp. We’re a fund based in Atlanta, did Chaz fill you in on the setup we’ve got going on here? Yeah no problem! We’re look for traders with market-neutral strategies that can return 20-30% a year. Or more! Don’t feel like you’ve got to cap it there, haha. Anyway here’s the deal: <em>you</em> bring the strategy, <em>we</em> bring the capital. You get to keep 25% of the profits. How much can this strategy you’re running take? We’re looking to run a couple million if all goes well. How does that sound?”</p>
+        <p>How does that sound? <em>How does that sound?</em> Sounds pretty fucking good to me! Play it cool, play it cool...</p>
+        <p>“Okay man, sweet! There’s a bunch of agreements to sign, all the usual legal stuff; read through them when you get the chance and we’ll set up a test account for you to play around with. We’ve heard good things about you, man! Looking forward to it! Bye bye.”</p>
+        <p>I hung up the call and sat there for a while.</p>
+        <figure class="shot">
+          <div class="shot-plate" role="img" aria-label="Photo from this time"></div>
+          <figcaption>Photo from this time</figcaption>
+        </figure>
+        <p>Only a few weeks later I was also approached by Andrew, the former cofounder of a company I’d done some programming for. He was looking for a technical cofounder for his new project, a market-neutral trading firm, and I was quite an attractive prospective co-founder given I already had a functioning codebase and an investor. On a handshake agreement we set to work together: I called Long and asked if he was down to help, and he was, even if only for a couple hours a week.</p>
+        <p>I woke up at noon. Lisbon, Portugal - mid January, sunny but not warm. Jilary had been up for hours already, as she usually was. She hadn’t had breakfast, we didn’t have any food in the apartment. It was three days until I got paid, I’d have to borrow food money from my parents again. I check the computer screen, still in bed, and see our program’s account balance: five hundred and sixty thousand dollars.</p>
+        <p>I stare at it blankly.</p>
+        <p>A text from Phil: “Hey guys! You should some funds in the wallet now. Let me know when you’re about to push the transactions through!”</p>
+        <p>I didn’t know what to do. I was waiting for Long to put the trades on for me. I’d done the strategy, sure, I’d done plenty of test runs and had mapped out every way the trade could go wrong. But what if I’d missed something? What if I put the whole half million into a trade and the program fucks up? My stomach lurched. What if I lost it all?</p>
+        <p>I knew my weak point was DevOps, I always relied on Long for that, he had done it all before, but he wasn’t online. So I went back to working on eeking out a few more percentage points from the strategy while the actual thing that needed doing, <em>putting the fucking trades on</em>, sat undone. The market had been steadily trending against us as well, the returns lowering, the size of the opportunity shrinking. What was the minimum that Phil said we needed to be making? 20%, 30% a year? That looked unlikely now.</p>
+        <p>We advised Phil to not deploy any capital quite yet while we worked on other stategies more appropriate for these market conditions, but he was taking longer and longer to respond to our texts.</p>
+        <p>Andrew was floating the idea of selling the company to make back the money he had put into it.</p>
+        <p>Long was in Shanghai and had still not been paid a cent.</p>
+        <p>By Spring I was back in England. Jilary and I had split up. She had long gotten sick of me getting up at noon, programming until midnight and playing chess until 3 or 4 in the morning. It looked great on the surface, travelling around South America and Europe, but she wanted to go on dates. To go outside, to make friends. I was too self-obsessed to notice.</p>
+        <p>Four years had gone by and here I was again, back at my parents’ house, with neither money nor any definite plans for the future.</p>
+        <p>It took me an embarrassingly long time to figure out what to do next. I started reading again. I picked up a well-paid job at a New York based startup. My chess.com ELO reached 2100, and I passed my first Russian language exam. I lost 20kg, and went skydiving. I won some local poker tournaments and used the profits to buy a car, which was promptly impounded by the Manchester Police.</p>
       </div>
     </article>
 
     <section class="interlude black" aria-label="Interlude">
       <div class="interlude-stage">
         <p class="interlude-mark">Interlude</p>
-        <div class="interlude-plate" data-slot="image"></div>
-        <blockquote class="interlude-quote" data-slot="quote"></blockquote>
+        <div class="interlude-plate" data-slot="image">
+          <video class="interlude-video" data-desktop="/confessions/furnace-edit-v1.mp4?v=1" data-mobile="/confessions/furnace-mobile.mp4?v=1" muted playsinline loop preload="metadata" aria-label="Furnace Edit"></video>
+        </div>
         <div class="interlude-veil" aria-hidden="true"></div>
       </div>
     </section>
@@ -195,20 +224,18 @@
 
     <article class="prose" data-chapter="Shy Bairns Get Nowt">
       <div class="prose-inner">
-        <p>David Senra’s <em>Founders Podcast</em> met my life like a lit match meets a bank of gasoline and firewood.</p>
-        <p>I was driving to a chess tournament at the time having just about pieced my life back together after the blowup of my last relationship and the business. I had hired a life coach and was doing well at my new job. I had a consistent study schedule, I was about to move to a new city, I had savings and friends. On paper everything was going brilliantly. And yet in one moment at 10:30pm on a cold October night, driving alone in the foggy English countryside I suddenly realised that I was deeply, profoundly, unhappy.</p>
-        <p>It may seem bizzare to equate finding an ‘entrepreneurship podcast’ with receiving supernatural aid, but that is exactly how it felt to me. Almost exactly 24 hours after the penny dropped in the car drive over, the video showed up in my youtube feed and something about it caught my eye, enough for me to click on it. At 10:30pm I was zoned out and depressed, but by the time the video finished at midnight I was wired with so much manic energy that I grabbed the friend I was playing the tournament with and ran down the three flights of stairs of the stately old English hotel and straight out the front door into the night with my eyes bolted wide open. I felt the damp midnight air on my tounge and looked up at the moon in the night sky - and it felt it look down at me too. So what the hell happened?</p>
-        <p>Looking back on it now, there were a few major changes going on in the background that all seemed to have boiled over at the same time: I realised that all the personal issues that led to the collapse earlier that year had not gone anywhere. When things blew up I had adjusted by trying to live a more ‘normal’ life in response, but this had left me feeling empty inside. I hadn’t addressed the root cause, that I had tried at something impressive and hadn’t been able to see it through. But despite both of these things, I saw for the first time that there <em>was</em> a bridge across the chasm. I had seen a glimpse of it the first time I met Alex, and again when I flew to meet Matt’s team in person in Denver. But this was different. Those were fleeting glimpses, this was like looking directly into the sun.</p>
-        <p>For the uninitiated, <em>Founders</em> is a podcast that recounts the life and times of history’s greatest entrepreneurs. Something in those first couple of videos awoke the thirteen year old who thought one day he would be Beethoven. I don’t really know what I expected these guys to be like - Bill Gates, Rockefeller, Musk - but what I found just blew me away. These guys weren’t boring corporate executives, they were high-IQ high-voltage insomniacs. Say about them what you will, but these guys definitely weren’t standing around bullshitting. They were risk takers and were driven like hell.</p>
-        <p>I wondered if I could ever be enough to take on that challenge myself. I wondered if I could ever be more than one of the faceless masses of overpaid tech workers. Whether it was WallStreetBets before the GME fiasco or vibecoding trading systems I had always seemed to have some natural pull towards exciting spaces; I wondered what life would look like if I found whatever it was that pulled me and chased it as far down the rabbit hole as I could stomach. I had, through some applied effort, made some genuine successes - but my efforts were half-assed, and I knew it. It stung.</p>
-        <p>I wondered what I could be if I really tried.</p>
-        <p>I mean, what kind of lunatic wakes up and decides that he’s going to colonise space? And then goes out and does it?!</p>
-        <p>That is where the cavalry commanders of 200 years ago live today.</p>
-        <p>It was the episode on Musk that opened my eyes to what a real sense of mission was in the modern world, but it still felt like something only “other people” could do. It took many more episodes, and specifically the one about Larry Ellison to make me believe that perhaps I could do it too.</p>
-        <p>I had not previously considered that I could be a leader. Watching “How Larry Ellison Thinks” changed that. Here’s the part that completely rewired my brain: the CEO of one of America’s most valuable companies and one-time richest man in the world spent his 20s fucking around! Hiking mountains, going for long drives, and paying the bills with freelance programming as if one of Kerouac’s Dharma Bums had learned to write code.</p>
-        <p>Well goddamnit, that was me!</p>
-        <p>These billionaires weren’t any smarter than the rest of us. More often than not they were childish, neurotic, and had personal issues up to the eyeballs. But despite all this they were bold and they were aggressive. They weren’t scared about what they wanted and they wanted it all. Well goddamnit, if they could do it, why not anyone?</p>
-        <p>Why not me?<br /><em>Why not me?</em></p>
+        <p>It was almost calm.</p>
+        <p>I send my life coach a message saying that I’d updated my weekly spreadsheet, all the cells were green, even the 7am alarm. My Dad gets home from work, I ask how he’s doing, whether he wants a coffee. He asks me how work is going. Well enough, I tell him. Pretty quiet this week actually. It was pretty quiet last week, too. I go back to my chess studies. I’m playing a tournament at the weekend and I have to focus. Tom’s going to be there too. I move to Manchester next month, a flat slap bang in the centre of the city. I wonder how I’m going to get to Russian lessons? I might have to start doing them online again.</p>
+        <p>7am alarm goes off. Nothing new at work - steady stream of meetings. Coffee. Practice Russian vocab. Two hours of chess study sat down at the board, moving the pieces around. I should book a holiday, maybe Spain? I liked Spain last time. Six months since I was last in Europe.</p>
+        <p>I’m in the car, driving to the tournament. It’s kinda late, the sky was clear back at home but the further I’m getting out into the countryside the foggier it’s becoming. Man, everything looks <em>dark</em>. Not that it’s any darker than any other night, it’s just all... <em>off</em>, somehow. The shadows seem... oppressive, menacing. I watch the windows of the houses as I go by and they all seem empty. Like there hasn’t been anyone home for a long time.</p>
+        <p>I get to the hotel, it’s about midnight. I put it down to the change in weather - the dark winter months often put me ill at ease, Dad is the same. Goddamnit I know this feeling, why I am I feeling like this? Why am I feeling it <em>now</em>? I’m going to the gym, I eat well enough, I get enough sleep. I check in with the guy at reception and head up to my room. I go straight to bed.</p>
+        <p>The next night a video showed up in my youtube feed and something about it caught my eye. I had dragged myself through the day and by 10:30pm I was utterly zoned out, but by the time the video finished at midnight I was wired with so much manic energy that I grabbed Tom out of his room and bolted down the three flights of stairs in this stately old English hotel straight through the front door and out into the seaside night with my eyes torn wide open. I felt the damp midnight air on my tounge and saw the moon in the night sky; a shiver shot through the back of my neck and down into my spine.</p>
+        <p>What I had stumbled upon was <em>Founders</em> by David Senra.<br />Ostensibly, it’s a show about entrepreneurs. But really it’s a show about war.</p>
+        <p>It’s 2008 and a man wakes up screaming in the middle of the night, his arms flailing in the air: the third time this week. He looks gaunt, almost ill. There are heavy bags under his eyes; both his companies are weeks from bankruptcy. He stares up at the moon for a long time in silent thought. His wife is divorcing him, his twins are four years old, his triplets are two. There is one person who might be able to give him funding, but they’ve not spoken since they kicked him out of his own company eight years prior.<br />He goes to the bathroom and vomits.</p>
+        <p>1991. What the hell is he doing at the head of a company anyway? Every possible responsibility he can delegate to someone else, he has. He too is getting divorced, now for the third time. His best friend and co-founder wants out, they’re on the verge of bankruptcy, better to just sell it all. He’s back in school again, he hasn’t done the homework and he comes up with some snivelling excuse as to why. He knows it’s bullshit and so does the teacher, but she lets him off anyway. His Father’s words echo around his head; that he’ll never amount to anything, that he’s a failure, that he’s <em>destined to be a loser</em>. All those years later, still only ever doing what interested him most in the moment - it’s the same problem that he had as a child, but he’s in his <em>forties!</em> He’s not a <em>kid</em> anymore!</p>
+        <p><em>God</em> <em>fucking</em> <em>DAMN IT!</em></p>
+        <p>He stands himself up. He can’t run away anymore. Personally and professionally, his life is a disaster, but he <em>deals with it</em>. He carries himself in a forthright and manly way. He is not petulant or improper, nor is he childish. It’ll take years to untangle this mess but he can worry about that later, he needs to find funding and he needs to find it <em>now</em>.</p>
+        <p>Back to 2008, only by the skin of their teeth do both companies survive. The man who had conspired to oust him from PayPal eight years earlier is the one that comes through with the $20m he needs to keep the company from a premature death.</p>
       </div>
     </article>
 
@@ -232,7 +259,7 @@
 
     <article class="prose" data-chapter="Quantum Computing">
       <div class="prose-inner">
-        <p>I had made the decision to do something important. Or at least to have a go. But what? It had to be something of some consequence, something that had a decent shot at materially changing the world if it were brought into existence. I had no idea how to go about this, and so stole Elon’s question of what are the technologies that will define the next decade, and went about asking ChatGPT. After some back and forth, nuclear fusion emerged as one candidate. Gene editing was another. Nanotechnology and space tech were other ideas, and yes, quantum computing — that weird mess of hieroglyphs and room-sized computers.</p>
+        <p>I had made the decision to do something important. Or at least to have a go. But what? It had to be something of some consequence, something that could <em>matter in some tangible way</em> if it was successful. Fucked if I know. I mean, I could maybe just steal Elon’s question of ‘what are the technologies that will matter in the next decade’, I mean shit, I’ll just ask ChatGPT. Nuclear fusion, yeah, that’s pretty interesting. Gene editing too, imagine being able to program your own biology! I’d program my hairline back. Nanotechnology, space tech, both cool. And quantum computing, I remember that! I’ve probably still got that book lying around somewhere. Feels kinda cool to say, doesn’t it. <em>Quantum</em> computing... huh.</p>
         <p>I had once told my old Spanish teacher that if I ever got bored of programming I would work with quantum computers, and three years later that proved true. It’s worth mentioning here why exactly quantum caught my eye in the first place, given how many other interesting technologies are out there.</p>
         <p>It wasn’t the case that this was much of a rational choice at all, nay, it was far more intuitive. At the time what decided it for me was an anecdote I had read of Mikhail Tal, who, sat in a match at the Soviet Chess Championships, was contemplating a bold but unclear move that would decide the course of the game to come. It was promising, and led to the kind of complicated position that suited his style of play, but found that the resulting variations appeared impossibly complicated to calculate. He sat at the board, ostensibly deep in focus (whereas in fact he was daydreaming about something entirely unrelated), before he returned his attention to the game at hand a whole 40 minutes later, concluded that the only justification for the move was that it was intuitive and “promised a fun game”, played it, and won. He was later to recall: “And the following day, it was with pleasure that I read in the paper how I, after carefully thinking over the position for 40 minutes, made an accurately calculated piece sacrifice.”</p>
         <p>On a more serious note, however, one of the things that had originally caught my attention back when I was messing around with crypto was that if a sufficiently powerful quantum computer was suddenly revealed to exist, and that someone had used it to hack a large bitcoin wallet, the &gt;$1T of value that the Bitcoin network was worth at the time would crash to zero. Put more succinctly, a sufficiently powerful quantum computer could do approximately a trillion dollars worth of damage.</p>
@@ -246,6 +273,6 @@
       </div>
     </article>
 
-    <script src="/confessions/essay.js?v=8"></script>
+    <script src="/confessions/essay.js?v=9"></script>
   </body>
 </html>
