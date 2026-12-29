@@ -213,6 +213,20 @@ figure {
   opacity: 0.55;
 }
 
+.chapter-part:has(+ .chapter-date) {
+  margin-bottom: 0.45rem;
+}
+
+.chapter-date {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-meta);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
 .chapter h2 {
   max-width: 16ch;
   font-family: var(--font-meta);
@@ -320,7 +334,16 @@ figure {
 
 .shot {
   max-width: min(40rem, 100%);
-  margin: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(2rem, 5vw, 3rem);
+  margin: clamp(1.5rem, 4vw, 2.5rem) auto clamp(2rem, 5vw, 3rem);
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .shot img {

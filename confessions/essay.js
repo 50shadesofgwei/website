@@ -33,13 +33,17 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   var clips = document.querySelectorAll(".interlude-video");
+  var videos = document.querySelectorAll(".interlude video");
   var phone = window.matchMedia("(max-width: 800px)");
+  var audioUnlocked = false;
+
   function setClip() {
     clips.forEach(function (clip) {
       var next = phone.matches ? clip.getAttribute("data-mobile") : clip.getAttribute("data-desktop");
       if (clip.getAttribute("src") === next) return;
       var resume = !clip.paused;
       clip.setAttribute("src", next);
+      clip.muted = clip.getAttribute("data-audio") === "true" ? !audioUnlocked : true;
       clip.load();
       if (resume && !reduce) {
         var play = clip.play();
@@ -51,13 +55,46 @@
   if (phone.addEventListener) phone.addEventListener("change", setClip);
   else if (phone.addListener) phone.addListener(setClip);
 
-  var videos = document.querySelectorAll(".interlude video");
+  function wantsAudio(video) {
+    return video.getAttribute("data-audio") === "true";
+  }
+
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    videos.forEach(function (video) {
+      if (!wantsAudio(video)) return;
+      video.muted = false;
+      if (!video.paused) {
+        var play = video.play();
+        if (play && play.catch) play.catch(function () {});
+      }
+    });
+  }
+
+  ["pointerdown", "keydown", "touchstart"].forEach(function (evt) {
+    window.addEventListener(evt, unlockAudio, { once: true, passive: true });
+  });
+
   function setVideoPlaying(video, on) {
     if (on && !reduce) {
+      if (wantsAudio(video)) {
+        video.muted = !audioUnlocked;
+      } else {
+        video.muted = true;
+      }
       var play = video.play();
-      if (play && play.catch) play.catch(function () {});
+      if (play && play.catch) {
+        play.catch(function () {
+          if (!wantsAudio(video)) return;
+          video.muted = true;
+          var fallback = video.play();
+          if (fallback && fallback.catch) fallback.catch(function () {});
+        });
+      }
     } else {
       video.pause();
+      if (wantsAudio(video)) video.currentTime = 0;
     }
   }
 
