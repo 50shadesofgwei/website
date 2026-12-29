@@ -426,6 +426,10 @@ figure {
   object-position: center 40%;
 }
 
+.interlude-video.clip-mobile {
+  display: none;
+}
+
 .interlude-plate:has(img)::after,
 .interlude-plate:has(video)::after {
   content: "";
@@ -526,12 +530,20 @@ figure {
     transform: none;
   }
 
+  .interlude-video.clip-desktop {
+    display: none;
+  }
+
+  .interlude-video.clip-mobile {
+    display: block;
+  }
+
   .interlude-plate img.nelson {
     object-position: 84% 28%;
   }
 
   .interlude-plate video {
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
     background: #000;
   }

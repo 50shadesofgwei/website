@@ -3,6 +3,17 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var interludes = document.querySelectorAll(".interlude");
   var liftFrame = 0;
+  var phone = window.matchMedia("(max-width: 800px)");
+
+  function isPhone() {
+    var screenW = Math.min(window.screen.width || 9999, window.screen.height || 9999);
+    return phone.matches || screenW <= 850 || window.innerWidth <= 800;
+  }
+
+  function activeClip(plate) {
+    if (!plate) return null;
+    return plate.querySelector(isPhone() ? ".clip-mobile" : ".clip-desktop");
+  }
 
   // 0 in the dark, 1 while the plate is held on screen, back to 0 as it leaves.
   function updateLift() {
@@ -25,51 +36,37 @@
     var span = doc.scrollHeight - window.innerHeight;
     var progress = span > 0 ? window.scrollY / span : 0;
     if (bar) bar.style.transform = "scaleX(" + progress + ")";
-
     if (!liftFrame) liftFrame = window.requestAnimationFrame(updateLift);
+    kickVisible();
   }
 
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  var clips = document.querySelectorAll(".interlude-video");
   var videos = document.querySelectorAll(".interlude video");
-  var phone = window.matchMedia("(max-width: 800px)");
-  var audioRetry = typeof Map === "function" ? new Map() : null;
-
-  function wantsAudio(video) {
-    return video.getAttribute("data-audio") === "true";
-  }
 
   function prepareVideo(video) {
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
     video.playsInline = true;
-    video.setAttribute("preload", wantsAudio(video) ? "auto" : "metadata");
-  }
-
-  function clearAudioRetry(video) {
-    if (!audioRetry) return;
-    var id = audioRetry.get(video);
-    if (id) {
-      window.clearInterval(id);
-      audioRetry.delete(video);
-    }
+    video.muted = true;
+    video.defaultMuted = true;
   }
 
   function forcePlay(video) {
+    if (!video || reduce) return;
     prepareVideo(video);
-    var audio = wantsAudio(video);
-    video.muted = !audio;
-    video.defaultMuted = !audio;
-    if (audio) video.volume = 1;
+    // In-app mobile browsers only autoplay when muted.
+    var wantSound = video.getAttribute("data-audio") === "true" && !isPhone();
+    video.muted = !wantSound;
+    video.defaultMuted = !wantSound;
+    if (wantSound) video.volume = 1;
 
     function attempt() {
       var play = video.play();
       if (!play || !play.catch) return;
       play.catch(function () {
-        // iOS blocks unmuted autoplay; keep the picture alive muted.
-        if (!audio || video.muted) return;
+        if (video.muted) return;
         video.muted = true;
         video.defaultMuted = true;
         var fallback = video.play();
@@ -94,60 +91,53 @@
     } catch (err) {}
   }
 
-  function setClip() {
-    clips.forEach(function (clip) {
-      prepareVideo(clip);
-      var next = phone.matches ? clip.getAttribute("data-mobile") : clip.getAttribute("data-desktop");
-      if (!next || clip.getAttribute("src") === next) return;
-      var resume = !clip.paused && !clip.ended;
-      clearAudioRetry(clip);
-      clip.muted = !wantsAudio(clip);
-      clip.defaultMuted = !wantsAudio(clip);
-      clip.src = next;
-      clip.load();
-      if (resume && !reduce) forcePlay(clip);
-    });
-  }
-  setClip();
-  if (phone.addEventListener) phone.addEventListener("change", setClip);
-  else if (phone.addListener) phone.addListener(setClip);
-
-  function setVideoPlaying(video, on) {
-    clearAudioRetry(video);
-    if (on && !reduce) {
-      forcePlay(video);
-      if (wantsAudio(video) && audioRetry) {
-        audioRetry.set(video, window.setInterval(function () {
-          if (video.paused) forcePlay(video);
-        }, 800));
-      }
-    } else {
-      video.pause();
-      if (wantsAudio(video)) {
-        try {
-          video.currentTime = 0;
-        } catch (err) {}
-      }
+  function pauseClip(video) {
+    if (!video) return;
+    video.pause();
+    if (video.getAttribute("data-audio") === "true") {
+      try {
+        video.currentTime = 0;
+      } catch (err) {}
     }
   }
 
-  if ("IntersectionObserver" in window) {
-    var videoWatch = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var on = entry.isIntersecting && entry.intersectionRatio > 0.2;
-        setVideoPlaying(entry.target, on);
-      });
-    }, { threshold: [0, 0.2, 0.35, 0.7] });
-    videos.forEach(function (video) {
-      prepareVideo(video);
-      videoWatch.observe(video);
-    });
-  } else {
-    videos.forEach(function (video) {
-      prepareVideo(video);
-      setVideoPlaying(video, true);
+  function kickVisible() {
+    interludes.forEach(function (el) {
+      var plate = el.querySelector(".interlude-plate");
+      var live = activeClip(plate);
+      var dead = plate
+        ? plate.querySelector(isPhone() ? ".clip-desktop" : ".clip-mobile")
+        : null;
+      if (dead) pauseClip(dead);
+      if (!live) return;
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight || 1;
+      var visible = r.bottom > vh * 0.15 && r.top < vh * 0.85;
+      if (visible) forcePlay(live);
+      else pauseClip(live);
     });
   }
+
+  videos.forEach(prepareVideo);
+
+  if ("IntersectionObserver" in window) {
+    var videoWatch = new IntersectionObserver(function () {
+      kickVisible();
+    }, { threshold: [0, 0.1, 0.25, 0.5, 0.75] });
+    interludes.forEach(function (el) { videoWatch.observe(el); });
+  }
+
+  ["pointerdown", "touchstart", "click"].forEach(function (evt) {
+    window.addEventListener(evt, function () {
+      kickVisible();
+    }, { passive: true });
+  });
+
+  if (phone.addEventListener) phone.addEventListener("change", kickVisible);
+  else if (phone.addListener) phone.addListener(kickVisible);
+  window.addEventListener("resize", kickVisible, { passive: true });
+  window.setTimeout(kickVisible, 50);
+  window.setTimeout(kickVisible, 400);
 
   var pulls = document.querySelectorAll("[data-typewrite]");
   if (reduce) return;
