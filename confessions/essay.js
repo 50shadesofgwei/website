@@ -35,62 +35,56 @@
   var clips = document.querySelectorAll(".interlude-video");
   var videos = document.querySelectorAll(".interlude video");
   var phone = window.matchMedia("(max-width: 800px)");
-  var audioUnlocked = false;
+  var audioRetry = typeof Map === "function" ? new Map() : null;
+
+  function wantsAudio(video) {
+    return video.getAttribute("data-audio") === "true";
+  }
+
+  function clearAudioRetry(video) {
+    if (!audioRetry) return;
+    var id = audioRetry.get(video);
+    if (id) {
+      window.clearInterval(id);
+      audioRetry.delete(video);
+    }
+  }
+
+  function forcePlay(video) {
+    video.muted = !wantsAudio(video);
+    if (wantsAudio(video)) {
+      video.defaultMuted = false;
+      video.volume = 1;
+    }
+    var play = video.play();
+    if (play && play.catch) play.catch(function () {});
+  }
 
   function setClip() {
     clips.forEach(function (clip) {
       var next = phone.matches ? clip.getAttribute("data-mobile") : clip.getAttribute("data-desktop");
       if (clip.getAttribute("src") === next) return;
       var resume = !clip.paused;
+      clearAudioRetry(clip);
       clip.setAttribute("src", next);
-      clip.muted = clip.getAttribute("data-audio") === "true" ? !audioUnlocked : true;
+      clip.muted = !wantsAudio(clip);
+      clip.defaultMuted = !wantsAudio(clip);
       clip.load();
-      if (resume && !reduce) {
-        var play = clip.play();
-        if (play && play.catch) play.catch(function () {});
-      }
+      if (resume && !reduce) forcePlay(clip);
     });
   }
   setClip();
   if (phone.addEventListener) phone.addEventListener("change", setClip);
   else if (phone.addListener) phone.addListener(setClip);
 
-  function wantsAudio(video) {
-    return video.getAttribute("data-audio") === "true";
-  }
-
-  function unlockAudio() {
-    if (audioUnlocked) return;
-    audioUnlocked = true;
-    videos.forEach(function (video) {
-      if (!wantsAudio(video)) return;
-      video.muted = false;
-      if (!video.paused) {
-        var play = video.play();
-        if (play && play.catch) play.catch(function () {});
-      }
-    });
-  }
-
-  ["pointerdown", "keydown", "touchstart"].forEach(function (evt) {
-    window.addEventListener(evt, unlockAudio, { once: true, passive: true });
-  });
-
   function setVideoPlaying(video, on) {
+    clearAudioRetry(video);
     if (on && !reduce) {
-      if (wantsAudio(video)) {
-        video.muted = !audioUnlocked;
-      } else {
-        video.muted = true;
-      }
-      var play = video.play();
-      if (play && play.catch) {
-        play.catch(function () {
-          if (!wantsAudio(video)) return;
-          video.muted = true;
-          var fallback = video.play();
-          if (fallback && fallback.catch) fallback.catch(function () {});
-        });
+      forcePlay(video);
+      if (wantsAudio(video) && audioRetry) {
+        audioRetry.set(video, window.setInterval(function () {
+          if (video.paused || video.muted) forcePlay(video);
+        }, 600));
       }
     } else {
       video.pause();
