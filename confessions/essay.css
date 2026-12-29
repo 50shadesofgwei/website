@@ -521,6 +521,11 @@ figure {
     display: none;
   }
 
+  /* iOS blanks <video> inside transformed ancestors. */
+  .interlude-plate {
+    transform: none;
+  }
+
   .interlude-plate img.nelson {
     object-position: 84% 28%;
   }
